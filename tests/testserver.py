@@ -1,4 +1,4 @@
-"""Tiny integration smoke test, run inside the compose network by CI.
+&quot;Buy groceries&quot;"""Tiny integration smoke test, run inside the compose network by CI.
 
 Hits the JSON API the way a real client would and checks the 201 create
 contract. Uses only the standard library so the test image needs no pip install.
@@ -30,7 +30,7 @@ def main():
     for attempt in range(1, 31):
         try:
             status, body = try_create()
-            if status == 201 and body.get("title") == "Buy milk":
+            if status == 201 and body.get("title") == "Buy groceries":
                 print("TEST PASSED:", body)
                 return 0
             print("TEST FAILED: unexpected response", status, body)
