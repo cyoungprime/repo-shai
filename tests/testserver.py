@@ -1,4 +1,4 @@
-&quot;Buy groceries&quot;"""Tiny integration smoke test, run inside the compose network by CI.
+"""Tiny integration smoke test, run inside the compose network by CI.
 
 Hits the JSON API the way a real client would and checks the 201 create
 contract. Uses only the standard library so the test image needs no pip install.
