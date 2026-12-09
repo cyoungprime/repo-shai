@@ -84,6 +84,9 @@ export default function App() {
       ) : (
         <TodoList todos={todos} onToggle={handleToggle} onDelete={handleDelete} />
       )}
+      <footer>
+          <p>Created by Chanoch</p>
+      </footer>	
     </main>
   )
 }
