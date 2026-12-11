@@ -43,16 +43,18 @@ def main():
             if status == 201 and body.get("title") == "Buy groceries":
                 print("TEST PASSED:", body)
 
-		status, body = try_count()	
-		if status == 200 and "count" in body:
-		    print("COUNT TEST PASSED:", body)
-		else:
-		    print("COUNT TEST FAILED:", status, body)
-		    return 1
+                status, body = try_count()
+                if status == 200 and "count" in body:
+                    print("COUNT TEST PASSED:", body)
+                else:
+                    print("COUNT TEST FAILED:", status, body)
+                    return 1
 
                 return 0
+
             print("TEST FAILED: unexpected response", status, body)
             return 1
+
         except urllib.error.URLError as exc:
             print(f"attempt {attempt}: backend not ready ({exc}); retrying...")
             time.sleep(2)
