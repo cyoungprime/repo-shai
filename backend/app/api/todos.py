@@ -21,6 +21,12 @@ def list_todos():
     return jsonify([t.to_dict() for t in todos]), 200
 
 
+@bp.get("/count")
+def count_todos():
+    count = db.session.scalar(db.select(db.func.count()).select_from(Todo))
+    return jsonify({"count": count}), 200
+
+
 @bp.post("")
 def create_todo():
     """POST /api/todos -> 201 created, or 400 if title is missing/empty."""
@@ -70,3 +76,4 @@ def delete_todo(todo_id):
     db.session.commit()
     # 204 responses carry no body.
     return "", 204
+ 
