@@ -25,6 +25,16 @@ def try_create():
         return resp.status, body
 
 
+def try_count():
+    req = urllib.request.Request(
+        f"{BASE_URL}/api/todos/count",
+        method="GET",
+    )
+    with urllib.request.urlopen(req, timeout=5) as resp:
+        body = json.loads(resp.read())
+        return resp.status, body
+
+
 def main():
     # The backend may still be booting; retry for a while before giving up.
     for attempt in range(1, 31):
@@ -32,6 +42,13 @@ def main():
             status, body = try_create()
             if status == 201 and body.get("title") == "Buy groceries":
                 print("TEST PASSED:", body)
+		status, body = try_count()	
+		if status == 200 and "count" in body:
+		    print("COUNT TEST PASSED:", body)
+		else:
+		    print("COUNT TEST FAILED:", status, body)
+		    return 1
+
                 return 0
             print("TEST FAILED: unexpected response", status, body)
             return 1
