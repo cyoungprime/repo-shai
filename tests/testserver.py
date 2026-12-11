@@ -42,6 +42,7 @@ def main():
             status, body = try_create()
             if status == 201 and body.get("title") == "Buy groceries":
                 print("TEST PASSED:", body)
+
 		status, body = try_count()	
 		if status == 200 and "count" in body:
 		    print("COUNT TEST PASSED:", body)
